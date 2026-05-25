@@ -87,10 +87,33 @@ async function fetchRecommendations() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     renderRecommendations(data);
+    broadcastToAdmin(data);
   } catch (err) {
     console.error("Recommendation error:", err);
     renderRecoError();
   }
+}
+
+// ===== Broadcast Session to Admin =====
+function broadcastToAdmin(data) {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+  const sessionData = {
+    segment: data.customer_segment,
+    cluster_id: data.cluster_id,
+    weights: data.weights,
+    cart_summary: data.cart_summary,
+    cart: cart,
+    subtotal: subtotal,
+    total: Math.round(subtotal * (1 + TAX_RATE)),
+    recommendations: (data.recommendations || []).slice(0, 5),
+    timestamp: new Date().toISOString(),
+  };
+  localStorage.setItem("kafe_admin_session", JSON.stringify(sessionData));
+  try {
+    const bc = new BroadcastChannel("kafe_admin");
+    bc.postMessage(sessionData);
+    bc.close();
+  } catch (_) {}
 }
 
 // ===== Render Recommendations =====
