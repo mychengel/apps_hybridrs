@@ -266,7 +266,7 @@ function renderCartSummary(data) {
         <span class="cart-total-lbl">Total Pembayaran</span>
         <span class="cart-total-val">${formatPrice(total)}</span>
       </div>
-    </div>
+    </div>`;
    
 }
 
