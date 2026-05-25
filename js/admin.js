@@ -76,10 +76,10 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStats();
 
   // Listen for BroadcastChannel (same browser, different tab)
-  try {
-    const bc = new BroadcastChannel("kafe_admin");
-    bc.onmessage = (e) => handleIncoming(e.data);
-  } catch (_) {}
+  // try {
+  //   const bc = new BroadcastChannel("kafe_admin");
+  //   bc.onmessage = (e) => handleIncoming(e.data);
+  // } catch (_) {}
 
   // Fallback: localStorage storage event (cross-tab)
   // window.addEventListener("storage", (e) => {
