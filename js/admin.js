@@ -323,7 +323,7 @@ function renderStats() {
   row.innerHTML = entries.map(e => `
     <div class="stat-card" style="border-color:${e.color}22">
       <div class="stat-icon">${e.icon}</div>
-      <div class="stat-value" style="color:${e.color}">${statsCount[e.segment] || 0}</div>
+      <div class="stat-value" style="color:${e.color}">${(statsCount[e.segment]/2) || 0}</div>
       <div class="stat-label">${e.segment}</div>
     </div>`).join("");
 }
