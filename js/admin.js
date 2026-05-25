@@ -270,16 +270,16 @@ function renderCartSummary(data) {
     ${renderActivityCard()}`;
 }
 
-function renderActivityCard() {
-  return `<div class="activity-card" id="activityCard">
-    <div class="activity-header">
-      <div class="card-title">📋 Riwayat Sesi</div>
-    </div>
-    <div class="activity-feed" id="activityFeed">
-      <div class="activity-empty">Belum ada aktivitas.</div>
-    </div>
-  </div>`;
-}
+// function renderActivityCard() {
+//   return `<div class="activity-card" id="activityCard">
+//     <div class="activity-header">
+//       <div class="card-title">📋 Riwayat Sesi</div>
+//     </div>
+//     <div class="activity-feed" id="activityFeed">
+//       <div class="activity-empty">Belum ada aktivitas.</div>
+//     </div>
+//   </div>`;
+// }
 
 function renderActivityFeed() {
   const feed = document.getElementById("activityFeed");
@@ -323,7 +323,7 @@ function renderStats() {
   row.innerHTML = entries.map(e => `
     <div class="stat-card" style="border-color:${e.color}22">
       <div class="stat-icon">${e.icon}</div>
-      <div class="stat-value" style="color:${e.color}">${(statsCount[e.segment]/2) || 0}</div>
+      <div class="stat-value" style="color:${e.color}">${statsCount[e.segment] || 0}</div>
       <div class="stat-label">${e.segment}</div>
     </div>`).join("");
 }
