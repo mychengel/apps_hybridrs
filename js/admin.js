@@ -267,19 +267,19 @@ function renderCartSummary(data) {
         <span class="cart-total-val">${formatPrice(total)}</span>
       </div>
     </div>
-    ${renderActivityCard()}`;
+   
 }
 
-// function renderActivityCard() {
-//   return `<div class="activity-card" id="activityCard">
-//     <div class="activity-header">
-//       <div class="card-title">📋 Riwayat Sesi</div>
-//     </div>
-//     <div class="activity-feed" id="activityFeed">
-//       <div class="activity-empty">Belum ada aktivitas.</div>
-//     </div>
-//   </div>`;
-// }
+function renderActivityCard() {
+  return `<div class="activity-card" id="activityCard">
+    <div class="activity-header">
+      <div class="card-title">📋 Riwayat Sesi</div>
+    </div>
+    <div class="activity-feed" id="activityFeed">
+      <div class="activity-empty">Belum ada aktivitas.</div>
+    </div>
+  </div>`;
+}
 
 function renderActivityFeed() {
   const feed = document.getElementById("activityFeed");
