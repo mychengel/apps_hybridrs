@@ -1,4 +1,4 @@
-const API_BASE = "https://organic-fishstick-j4gvqvp75jv2qqrv-8000.app.github.dev";
+const API_BASE = "https://api.mychaelengeldcs.cloud";
 const TAX_RATE = 0.11; // PPN 11%
 
 let cart = JSON.parse(localStorage.getItem("cart") || "[]");
