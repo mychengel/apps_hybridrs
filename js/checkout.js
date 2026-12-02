@@ -1,4 +1,5 @@
-const API_BASE = "https://scaling-space-invention-9qxrjrgjp6wfxgp6-8000.app.github.dev";
+// Gunakan path relatif agar berjalan di semua environment (Nginx proxy_pass ke localhost:8000)
+const API_BASE = "/api";
 const TAX_RATE = 0.11; // PPN 11%
 
 let cart = JSON.parse(localStorage.getItem("cart") || "[]");
