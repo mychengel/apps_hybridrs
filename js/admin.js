@@ -76,17 +76,33 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStats();
 
   // Listen for BroadcastChannel (same browser, different tab)
+  // try {
+  //   const bc = new BroadcastChannel("kafe_admin");
+  //   bc.onmessage = (e) => handleIncoming(e.data);
+  // } catch (_) {}
+
+  // Fallback: localStorage storage event (cross-tab)
+  // window.addEventListener("storage", (e) => {
+  //   if (e.key === "kafe_admin_session" && e.newValue) {
+  //     try { handleIncoming(JSON.parse(e.newValue)); } catch (_) {}
+  //   }
+  // });
+
+  let isBroadcastSupported = false;
   try {
     const bc = new BroadcastChannel("kafe_admin");
     bc.onmessage = (e) => handleIncoming(e.data);
+    isBroadcastSupported = true;   // ← BC aktif, nonaktifkan storage fallback
   } catch (_) {}
-
-  // Fallback: localStorage storage event (cross-tab)
+  
   window.addEventListener("storage", (e) => {
+    if (isBroadcastSupported) return; // ← skip jika BC sudah handle
     if (e.key === "kafe_admin_session" && e.newValue) {
       try { handleIncoming(JSON.parse(e.newValue)); } catch (_) {}
     }
   });
+
+  
 });
 
 function handleIncoming(data) {
@@ -266,8 +282,8 @@ function renderCartSummary(data) {
         <span class="cart-total-lbl">Total Pembayaran</span>
         <span class="cart-total-val">${formatPrice(total)}</span>
       </div>
-    </div>
-    ${renderActivityCard()}`;
+    </div>`;
+   
 }
 
 function renderActivityCard() {
